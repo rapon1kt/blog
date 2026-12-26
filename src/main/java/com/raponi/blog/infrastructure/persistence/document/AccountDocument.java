@@ -3,8 +3,6 @@ package com.raponi.blog.infrastructure.persistence.document;
 import java.time.Instant;
 
 import org.springframework.data.annotation.Id;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -21,12 +19,9 @@ public class AccountDocument {
 
   private String role;
   private String avatarUrl;
-  private String password;
+  private String passwordHash;
 
-  @CreatedDate
   private Instant createdAt;
-
-  @LastModifiedDate
   private Instant modifiedAt;
 
   public AccountDocument() {
@@ -72,12 +67,12 @@ public class AccountDocument {
     this.avatarUrl = avatarUrl;
   }
 
-  public String getPassword() {
-    return password;
+  public String getPasswordHash() {
+    return passwordHash;
   }
 
-  public void setPassword(String password) {
-    this.password = password;
+  public void setPasswordHash(String passwordHash) {
+    this.passwordHash = passwordHash;
   }
 
   public Instant getCreatedAt() {
