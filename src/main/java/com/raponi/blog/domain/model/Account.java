@@ -30,6 +30,11 @@ public class Account {
     return new Account(null, email, username, passwordHash, null, AccountRole.USER, now, now);
   }
 
+  public static Account restore(String id, String email, String username, String passwordHash,
+      String avatarUrl, AccountRole role, Instant createdAt, Instant modifiedAt) {
+    return new Account(id, email, username, passwordHash, avatarUrl, role, createdAt, modifiedAt);
+  }
+
   public void changeUsername(String username) {
     this.username = username;
     touch();
@@ -61,7 +66,7 @@ public class Account {
     return username;
   }
 
-  public String getPassword() {
+  public String getPasswordHash() {
     return passwordHash;
   }
 
