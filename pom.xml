@@ -5,14 +5,14 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.0</version>
+		<version>4.2.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.raponi</groupId>
 	<artifactId>blog</artifactId>
 	<version>0.7.1</version>
 	<name>blog</name>
-	<description>An Blog made with Spring Boot</description>
+	<description>A Blog made with Spring Boot</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -110,6 +110,11 @@
     	<version>3.25.3</version>
     	<scope>test</scope>
   	</dependency>
+		<dependency>
+    	<groupId>org.springframework.boot</groupId>
+    	<artifactId>spring-boot-starter-webmvc-test</artifactId>
+    	<scope>test</scope>
+		</dependency>
 	</dependencies>
 	<build>
 		<plugins>
