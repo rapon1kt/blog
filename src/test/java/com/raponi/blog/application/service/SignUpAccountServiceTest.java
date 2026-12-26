@@ -40,7 +40,7 @@ public class SignUpAccountServiceTest {
     when(repository.existsByUsername(any())).thenReturn(false);
     when(encoder.encode(any())).thenReturn("passwordHash");
 
-    Account saved = new Account(command.email(), command.username(), "passwordHash");
+    Account saved = Account.create(command.email(), command.username(), "passwordHash");
     when(repository.save(any())).thenReturn(saved);
 
     // Executing service with tested command
@@ -52,7 +52,7 @@ public class SignUpAccountServiceTest {
     // Ensure repository saved account with passwordHash
     ArgumentCaptor<Account> captor = ArgumentCaptor.forClass(Account.class);
     verify(repository).save(captor.capture());
-    assertThat(captor.getValue().getPassword()).isEqualTo("passwordHash");
+    assertThat(captor.getValue().getPasswordHash()).isEqualTo("passwordHash");
 
     // Ensure service returned a
     assertThat(serviceAccount).isNotNull();

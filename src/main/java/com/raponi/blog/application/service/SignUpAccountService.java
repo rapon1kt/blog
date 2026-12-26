@@ -26,7 +26,7 @@ public class SignUpAccountService implements SignUpAccountUseCase {
       throw new InvalidCredentialsException("Email and/or Username already in use.");
     }
     String encodedPassword = passwordEncoder.encode(command.password());
-    Account newAccount = new Account(command.email(), command.username(), encodedPassword);
+    Account newAccount = Account.create(command.email(), command.username(), encodedPassword);
     return accountRepository.save(newAccount);
   }
 

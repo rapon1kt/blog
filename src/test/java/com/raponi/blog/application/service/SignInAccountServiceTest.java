@@ -45,7 +45,7 @@ public class SignInAccountServiceTest {
         "test_password");
 
     // Creating mocked account
-    Account mockedAccount = new Account(
+    Account mockedAccount = Account.create(
         "test_email@test.com",
         "test_username",
         "passwordHash");
@@ -66,7 +66,7 @@ public class SignInAccountServiceTest {
     verify(repository, times(1)).findByEmail(command.email());
 
     // Ensure password encoder was called once with right params
-    verify(encoder, times(1)).matches(command.password(), mockedAccount.getPassword());
+    verify(encoder, times(1)).matches(command.password(), mockedAccount.getPasswordHash());
 
     // Ensure token generator was called once with db account
     verify(tokenGenerator, times(1)).generateToken(mockedAccount);
