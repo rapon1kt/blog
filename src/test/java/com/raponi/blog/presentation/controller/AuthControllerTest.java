@@ -32,97 +32,97 @@ import com.raponi.blog.presentation.mapper.AccountPresentationMapper;
 @WebMvcTest(AuthController.class)
 public class AuthControllerTest {
 
-  @Autowired
-  private MockMvc mockMvc;
+    @Autowired
+    private MockMvc mockMvc;
 
-  private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
-  @MockitoBean
-  private AccountPresentationMapper mapper;
+    @MockitoBean
+    private AccountPresentationMapper mapper;
 
-  @MockitoBean
-  private SignUpAccountUseCase signUpUseCase;
+    @MockitoBean
+    private SignUpAccountUseCase signUpUseCase;
 
-  @MockitoBean
-  private SignInAccountUseCase signInUseCase;
+    @MockitoBean
+    private SignInAccountUseCase signInUseCase;
 
-  @MockitoBean
-  private JWTAdapter jwtAdapter;
+    @MockitoBean
+    private JWTAdapter jwtAdapter;
 
-  @Test
-  void mustReturnCorrectDTO_WhenSignedUpCorrectly() throws Exception {
-    // Creating request
-    SignUpAccountRequestDTO request = new SignUpAccountRequestDTO(
-        "test_email@test.com",
-        "test_username",
-        "test_password");
+    @Test
+    void mustReturnCorrectDTO_WhenSignedUpCorrectly() throws Exception {
+        // Creating request
+        SignUpAccountRequestDTO request = new SignUpAccountRequestDTO(
+                "test_email@test.com",
+                "test_username",
+                "test_password");
 
-    // Creating mocked mapper responses
-    Account mockedAccount = new Account(
-        "test_email@test.com",
-        "test_username",
-        "test_password");
+        // Creating mocked mapper responses
+        Account mockedAccount = Account.create(
+                "test_email@test.com",
+                "test_username",
+                "test_password");
 
-    SignUpAccountCommand mockedCommand = new SignUpAccountCommand(
-        "test_email@test.com",
-        "test_username",
-        "test_password");
+        SignUpAccountCommand mockedCommand = new SignUpAccountCommand(
+                "test_email@test.com",
+                "test_username",
+                "test_password");
 
-    SignUpAccountResponseDTO responseDTO = new SignUpAccountResponseDTO(
-        null,
-        "test_email@test.com",
-        "test_username",
-        Instant.now());
+        SignUpAccountResponseDTO responseDTO = new SignUpAccountResponseDTO(
+                null,
+                "test_email@test.com",
+                "test_username",
+                Instant.now());
 
-    // Defining expected responses of mapper and service
-    when(mapper.toSignUpCommand(any(SignUpAccountRequestDTO.class))).thenReturn(mockedCommand);
-    when(signUpUseCase.handle(any(SignUpAccountCommand.class))).thenReturn(mockedAccount);
-    when(mapper.toSignUpResponse(any(Account.class))).thenReturn(responseDTO);
+        // Defining expected responses of mapper and service
+        when(mapper.toSignUpCommand(any(SignUpAccountRequestDTO.class))).thenReturn(mockedCommand);
+        when(signUpUseCase.handle(any(SignUpAccountCommand.class))).thenReturn(mockedAccount);
+        when(mapper.toSignUpResponse(any(Account.class))).thenReturn(responseDTO);
 
-    mockMvc.perform(post("/auth/sign-up")
-        .contentType(MediaType.APPLICATION_JSON)
-        .content(objectMapper.writeValueAsString(request)))
-        .andExpect(status().isCreated())
-        .andExpect(jsonPath("$.id").value(mockedAccount.getId()))
-        .andExpect(jsonPath("$.email").value(mockedAccount.getEmail()))
-        .andExpect(jsonPath("$.username").value(mockedAccount.getUsername()));
+        mockMvc.perform(post("/auth/sign-up")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value(mockedAccount.getId()))
+                .andExpect(jsonPath("$.email").value(mockedAccount.getEmail()))
+                .andExpect(jsonPath("$.username").value(mockedAccount.getUsername()));
 
-  }
+    }
 
-  @Test
-  void mustReturnCorrectDTO_WhenSignedInCorrectly() throws Exception {
-    // Creating request
-    SignInAccountRequestDTO request = new SignInAccountRequestDTO(
-        "test_email@test.com",
-        "test_password");
+    @Test
+    void mustReturnCorrectDTO_WhenSignedInCorrectly() throws Exception {
+        // Creating request
+        SignInAccountRequestDTO request = new SignInAccountRequestDTO(
+                "test_email@test.com",
+                "test_password");
 
-    // Creating mocked mapper responses
-    Account mockedAccount = new Account(
-        "test_email@test.com",
-        "test_username",
-        "passwordHash");
+        // Creating mocked mapper responses
+        Account mockedAccount = Account.create(
+                "test_email@test.com",
+                "test_username",
+                "passwordHash");
 
-    SignInAccountCommand mockedCommand = new SignInAccountCommand(
-        "test_email@test.com",
-        "test_password");
+        SignInAccountCommand mockedCommand = new SignInAccountCommand(
+                "test_email@test.com",
+                "test_password");
 
-    SignInAccountResult result = new SignInAccountResult(mockedAccount, "test_jwt_token");
+        SignInAccountResult result = new SignInAccountResult(mockedAccount, "test_jwt_token");
 
-    // Defining expected responses of mapper and service
-    when(mapper.toSignInCommand(any(SignInAccountRequestDTO.class))).thenReturn(mockedCommand);
-    when(signInUseCase.handle(any(SignInAccountCommand.class))).thenReturn(result);
+        // Defining expected responses of mapper and service
+        when(mapper.toSignInCommand(any(SignInAccountRequestDTO.class))).thenReturn(mockedCommand);
+        when(signInUseCase.handle(any(SignInAccountCommand.class))).thenReturn(result);
 
-    mockMvc.perform(post("/auth/sign-in")
-        .contentType(MediaType.APPLICATION_JSON)
-        .content(objectMapper.writeValueAsString(request)))
-        .andDo(print())
-        .andExpect(status().isOk())
-        .andExpect(jsonPath("$.token").value("test_jwt_token"))
-        .andExpect(jsonPath("$.signedAccount.id").value(org.hamcrest.Matchers.nullValue()))
-        .andExpect(jsonPath("$.signedAccount.email").value("test_email@test.com"))
-        .andExpect(jsonPath("$.signedAccount.username").value("test_username"))
-        .andExpect(jsonPath("$.signedAccount.role").value("USER"));
+        mockMvc.perform(post("/auth/sign-in")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(request)))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.token").value("test_jwt_token"))
+                .andExpect(jsonPath("$.signedAccount.id").value(org.hamcrest.Matchers.nullValue()))
+                .andExpect(jsonPath("$.signedAccount.email").value("test_email@test.com"))
+                .andExpect(jsonPath("$.signedAccount.username").value("test_username"))
+                .andExpect(jsonPath("$.signedAccount.role").value("USER"));
 
-  }
+    }
 
 }
