@@ -7,8 +7,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 
-import java.time.Instant;
-
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -26,7 +24,6 @@ import com.raponi.blog.domain.model.Account;
 import com.raponi.blog.infrastructure.security.JWTAdapter;
 import com.raponi.blog.presentation.dto.request.SignInAccountRequestDTO;
 import com.raponi.blog.presentation.dto.request.SignUpAccountRequestDTO;
-import com.raponi.blog.presentation.dto.response.SignUpAccountResponseDTO;
 import com.raponi.blog.presentation.mapper.AccountPresentationMapper;
 
 @WebMvcTest(AuthController.class)
@@ -68,16 +65,9 @@ public class AuthControllerTest {
                 "test_username",
                 "test_password");
 
-        SignUpAccountResponseDTO responseDTO = new SignUpAccountResponseDTO(
-                null,
-                "test_email@test.com",
-                "test_username",
-                Instant.now());
-
         // Defining expected responses of mapper and service
         when(mapper.toSignUpCommand(any(SignUpAccountRequestDTO.class))).thenReturn(mockedCommand);
         when(signUpUseCase.handle(any(SignUpAccountCommand.class))).thenReturn(mockedAccount);
-        when(mapper.toSignUpResponse(any(Account.class))).thenReturn(responseDTO);
 
         mockMvc.perform(post("/auth/sign-up")
                 .contentType(MediaType.APPLICATION_JSON)
