@@ -41,8 +41,8 @@ public class AuthController {
   @PostMapping("/sign-up")
   public ResponseEntity<SignUpAccountResponseDTO> signUp(@RequestBody @Valid SignUpAccountRequestDTO requestDTO) {
     var command = mapper.toSignUpCommand(requestDTO);
-    var account = signUpUseCase.handle(command);
-    var response = mapper.toSignUpResponse(account);
+    var result = signUpUseCase.handle(command);
+    var response = new SignUpAccountResponseDTO(result);
     return ResponseEntity.status(HttpStatus.CREATED).body(response);
   }
 
