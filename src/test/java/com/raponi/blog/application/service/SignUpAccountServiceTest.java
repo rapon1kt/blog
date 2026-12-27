@@ -74,7 +74,7 @@ public class SignUpAccountServiceTest {
     // Asserting that service throws the right exception
     assertThatThrownBy(() -> service.handle(command))
         .isInstanceOf(InvalidCredentialsException.class)
-        .hasMessage("Email and/or Username already in use.");
+        .hasMessage("Invalid credentials.");
   }
 
   @Test
@@ -91,7 +91,7 @@ public class SignUpAccountServiceTest {
     // Asserting that service throws the right exception
     assertThatThrownBy(() -> service.handle(command))
         .isInstanceOf(InvalidCredentialsException.class)
-        .hasMessage("Email and/or Username already in use.");
+        .hasMessage("Invalid credentials.");
   }
 
 }

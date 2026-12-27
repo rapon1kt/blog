@@ -23,7 +23,7 @@ public class SignUpAccountService implements SignUpAccountUseCase {
   @Override
   public Account handle(SignUpAccountCommand command) {
     if (isEmailOrUsernameInUse(command.email(), command.username())) {
-      throw new InvalidCredentialsException("Email and/or Username already in use.");
+      throw new InvalidCredentialsException();
     }
     String encodedPassword = passwordEncoder.encode(command.password());
     Account newAccount = Account.create(command.email(), command.username(), encodedPassword);

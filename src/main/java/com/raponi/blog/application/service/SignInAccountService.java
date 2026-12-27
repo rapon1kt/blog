@@ -34,10 +34,10 @@ public class SignInAccountService implements SignInAccountUseCase {
 
   private Account validateAccount(String email, String password) {
     Account account = accountRepository.findByEmail(email)
-        .orElseThrow(() -> new InvalidCredentialsException("Invalid credentials."));
+        .orElseThrow(() -> new InvalidCredentialsException());
     boolean isPasswordValid = passwordEncoderPort.matches(password, account.getPasswordHash());
     if (!isPasswordValid) {
-      throw new InvalidCredentialsException("Invalid credentials.");
+      throw new InvalidCredentialsException();
     }
     return account;
   }
